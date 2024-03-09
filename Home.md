@@ -37,7 +37,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAK
 ``` cmake
 add_subdirectory(название_проекта)
 ```
-Сохраните файл и сконфигурируйте обстановку используя **CMake (cmake-gui)** или **AutoCMake.cmd** в той же папке.
+Сохраните файл и сконфигурируйте обстановку используя **CMake (cmake-gui)** или **AutoCMake.cmd** в той же папке.  
 4. Если вы не используете **CMake**  
 *Пункт незавёршен. Потычте кабана по имени DoggySasha чтобы он дописал.*
 
