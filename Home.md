@@ -4,7 +4,7 @@
 
 # Создание первого проекта
 Для начала разработки вам необходим пустой проект. Давайте разберёмся во вариантах его создания:
-## Менеджер проектов (в разработке)
+## Менеджер проектов
 На данный момент самый простой вариант создания проектов вне готовых конфигураций.  
 Всё, что нужно сделать - запустить **prj_manager.cmd**. В нём вы должны указать название проекта и выбрать, будете ли вы использовать сборку через **CMake**.
 ## Вручную
@@ -26,7 +26,7 @@ set(PRJ_ALL
 add_executable(${PROJECT_NAME}
 	${PRJ_ALL}
 )
-target_link_libraries(${PROJECT_NAME} xengine glm)
+target_link_libraries(${PROJECT_NAME} xengine)
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 target_include_directories(${PROJECT_NAME} PUBLIC includes)
 target_include_directories(${PROJECT_NAME} PRIVATE src)
