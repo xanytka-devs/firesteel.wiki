@@ -1,6 +1,6 @@
-# Добро пожаловать в XEngine!
-Данная Wiki поможет вам преодолеть все трудности, которые могут возникнуть при разработке на программном слое XEngine.  
-Если вам нужен именно редактор среды (конфигурация с подготовленным интерфейсом и сборкой), то используйте [XEditor](https://github.com/xanytka-devs/xeditor).
+# Добро пожаловать в Firesteel!
+Данная Wiki поможет вам преодолеть все трудности, которые могут возникнуть при разработке на программном слое firesteel.  
+Если вам нужен именно редактор среды (конфигурация с подготовленным интерфейсом и сборкой), то используйте [FS Editor](https://github.com/xanytka-devs/fs-editor).
 
 # Создание первого проекта
 Для начала разработки вам необходим пустой проект. Давайте разберёмся во вариантах его создания:
@@ -8,10 +8,10 @@
 На данный момент самый простой вариант создания проектов вне готовых конфигураций.  
 Всё, что нужно сделать - запустить **prj_manager.cmd**. В нём вы должны указать название проекта и выбрать, будете ли вы использовать сборку через **CMake**.
 ## Вручную
-Надо хардкора? Если нет, то идите дальше: ([след. пункт](https://github.com/xanytka-devs/xengine/wiki/01-Первый-треугольник)).  
+Надо хардкора? Если нет, то идите дальше: ([след. пункт](https://github.com/xanytka-devs/firesteel/wiki/01-Первый-треугольник)).  
 Если же не шутить, то это очень просто.
 1. Создаём папку для проекта 
-Если вы используете **CMake**, то лучше создавайте папку прямо в папке с клонировнным репозиторием XEngine.
+Если вы используете **CMake**, то лучше создавайте папку прямо в папке с клонировнным репозиторием Firesteel.
 2. В папке проекта создаём файл **main.cpp**
 3. Если вы используете **CMake**  
 Создайте в папке вашего проекта файл **CMakeLists.txt** с содержимым:
@@ -26,14 +26,14 @@ set(PRJ_ALL
 add_executable(${PROJECT_NAME}
 	${PRJ_ALL}
 )
-target_link_libraries(${PROJECT_NAME} xengine)
+target_link_libraries(${PROJECT_NAME} firesteel)
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 target_include_directories(${PROJECT_NAME} PUBLIC includes)
 target_include_directories(${PROJECT_NAME} PRIVATE src)
 
 set_target_properties(${PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/)
 ```
-После этого сохраните файл. Теперь перейдите в корневую папку XEngine и в лежащий там **CMakeLists.txt** добавьте в конец файла:
+После этого сохраните файл. Теперь перейдите в корневую папку Firesteel и в лежащий там **CMakeLists.txt** добавьте в конец файла:
 ``` cmake
 add_subdirectory(название_проекта)
 ```
@@ -43,4 +43,4 @@ add_subdirectory(название_проекта)
 
 # Заключение
 На этом данная статья закончена. Как улучшение комфорта использования Wiki в каждой следующей статье в конце документа будет две кнопки (одна на статью назад, другая - вперёд).  
-[<- На страницу XEngine](https://github.com/xanytka-devs/xengine) | [Первый треугольник ->](https://github.com/xanytka-devs/xengine/wiki/01-Первый-треугольник)
+[<- На страницу firesteel](https://github.com/xanytka-devs/firesteel) | [Первый треугольник ->](https://github.com/xanytka-devs/firesteel/wiki/01-Первый-треугольник)
