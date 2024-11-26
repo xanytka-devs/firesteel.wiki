@@ -43,4 +43,4 @@ add_subdirectory(название_проекта)
 
 # Заключение
 На этом данная статья закончена. Как улучшение комфорта использования Wiki в каждой следующей статье в конце документа будет две кнопки (одна на статью назад, другая - вперёд).  
-[<- На страницу firesteel](https://github.com/xanytka-devs/firesteel) | [Первый треугольник ->](https://github.com/xanytka-devs/firesteel/wiki/01-Первый-треугольник)
+[<- На страницу firesteel](https://github.com/xanytka-devs/firesteel) | [Пакеты ->](https://firesteel.readthedocs.io/ru/latest/#tutorials/packages/)
