@@ -1,3 +1,6 @@
+> [!NOTE]
+> Рекомендуется использовать документацию с [ReadTheDocs](https://firesteel.readthedocs.io/ru/latest/).
+
 # Добро пожаловать в Firesteel!
 Данная Wiki поможет вам преодолеть все трудности, которые могут возникнуть при разработке на программном слое firesteel.  
 Если вам нужен именно редактор среды (конфигурация с подготовленным интерфейсом и сборкой), то используйте [FS Editor](https://xanytka.ru/shared/fse).
@@ -12,35 +15,35 @@
 Если же не шутить, то это очень просто.
 1. Создаём папку для проекта 
 Если вы используете **CMake**, то лучше создавайте папку прямо в папке с клонировнным репозиторием Firesteel.
-2. В папке проекта создаём файл **main.cpp**
-3. Если вы используете **CMake**  
-Создайте в папке вашего проекта файл **CMakeLists.txt** с содержимым:
-``` cmake
+2. Запустите команду `git clone --recursive https://github.com/xanytka-devs/firesteel.git engine`
+3. Установите [CMake](https://cmake.org/)
+4. Создайте файл `main.cpp`, в котором вы будете писать код приложения
+5. Создайте файл `CMakeLists.txt` с содержимым:
+```cmake
 cmake_minimum_required(VERSION 3.12)
-project(название_проекта)
-set(PROJECT_NAME название_проекта)
-set(PRJ_ALL
-	main.cpp
-)
+project(example)
+add_subdirectory(engine)
 
-add_executable(${PROJECT_NAME}
-	${PRJ_ALL}
+add_executable(example
+	"main.cpp"
 )
-target_link_libraries(${PROJECT_NAME} firesteel)
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
-target_include_directories(${PROJECT_NAME} PUBLIC includes)
-target_include_directories(${PROJECT_NAME} PRIVATE src)
+target_link_libraries(example
+	firesteel
+	glad
+	imgui
+	glm
+	assimp
+)
+target_compile_features(example PUBLIC cxx_std_17)
+target_include_directories(example PUBLIC includes)
+target_include_directories(example PUBLIC engine/external/glfw)
+set_target_properties(example PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/)
+```
+6. Постройте проект через CMake
+	* Создайте папку `build`
+	* Откройте командую строку в этой новой папке и введите в неё `cmake ..`
 
-set_target_properties(${PROJECT_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/)
-```
-После этого сохраните файл. Теперь перейдите в корневую папку Firesteel и в лежащий там **CMakeLists.txt** добавьте в конец файла:
-``` cmake
-add_subdirectory(название_проекта)
-```
-Сохраните файл и сконфигурируйте обстановку используя **CMake (cmake-gui)** или **AutoCMake.cmd** в той же папке.  
-4. Если вы не используете **CMake**  
-*Пункт не завершён. Потычьте кабана по имени DoggySasha чтобы он дописал.*
 
 # Заключение
-На этом данная статья закончена. Как улучшение комфорта использования Wiki в каждой следующей статье в конце документа будет две кнопки (одна на статью назад, другая - вперёд).  
-[<- На страницу firesteel](https://github.com/xanytka-devs/firesteel) | [Пакеты ->](https://firesteel.readthedocs.io/ru/latest/#tutorials/packages/)
+На этом данная статья закончена. Для вашего удобства в конце каждой статьи приводится две кнопки (певая переводит на статью назад, другая - вперёд).  
+[<- На страницу firesteel](https://github.com/xanytka-devs/firesteel) | [Пакеты ->](https://github.com/xanytka-devs/firesteel/wiki/00-Пакеты)
